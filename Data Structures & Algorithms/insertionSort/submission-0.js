@@ -1,0 +1,40 @@
+/**
+ * Pair class to store key-value pairs
+ */
+// class Pair {
+//     /**
+//      * @param {number} key The key to be stored in the pair
+//      * @param {string} value The value to be stored in the pair
+//      */
+//     constructor(key, value) {
+//         this.key = key;
+//         this.value = value;
+//     }
+// }
+class Solution {
+    /**
+     * @param {Pair[]} pairs
+     * @returns {Pair[][]}
+     */
+    insertionSort(pairs) {
+       if (pairs.length === 0) return [];
+
+        const output = [];
+        output.push([...pairs]);
+        for(let i=1; i < pairs.length; i++)  {
+            let j = i - 1;
+            // console.log("pairs----", pairs[1].key);
+            while(j >= 0 && pairs[j + 1].key < pairs[j].key) {
+                let temp = pairs[j + 1];
+                pairs[j + 1] = pairs[j];
+                pairs[j] = temp;
+               
+                j--;
+
+            }
+             output.push([...pairs]);
+        }
+
+        return output;
+    }
+}
